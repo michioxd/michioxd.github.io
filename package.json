@@ -13,6 +13,8 @@
         "typecheck": "bunx --bun tsc -b"
     },
     "dependencies": {
+        "@fontsource/google-sans": "^5.3.2",
+        "@fontsource/inter": "^5.3.0",
         "@tailwindcss/vite": "^4.3.5",
         "gsap": "^3.15.1",
         "react": "^19.3.1",
