@@ -1,0 +1,92 @@
+#projects {
+    background: var(--portfolio-archive);
+}
+
+.project-intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 2rem;
+    margin-block-end: clamp(1.75rem, 5vw, 3.75rem);
+
+    p {
+        max-inline-size: 29ch;
+        color: var(--portfolio-muted);
+        line-height: 1.5;
+    }
+}
+
+.project-preview {
+    display: block;
+    background: var(--portfolio-night);
+
+    img {
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+    }
+}
+
+.project-details {
+    color: var(--portfolio-muted);
+    line-height: 1.55;
+
+    &__tech {
+        margin-block-start: 0.55rem;
+        font-size: 0.8125rem;
+    }
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-block-start: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        min-block-size: 2.5rem;
+    }
+}
+
+.project-gallery {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+
+    @media (min-width: 640px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.project-entry {
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--portfolio-line);
+    padding-block-start: 0.75rem;
+
+    h3 {
+        margin-block-start: 0.85rem;
+        font-size: clamp(1.25rem, 2vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+    }
+
+    &__type {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.75rem;
+        margin-block: 0.35rem 0.65rem;
+        color: var(--portfolio-muted);
+        font-size: 0.8125rem;
+
+        span {
+            color: var(--portfolio-accent);
+        }
+    }
+}

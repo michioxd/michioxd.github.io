@@ -11,7 +11,8 @@ Every version are a branch in the repo.
 - [[**v2**]](https://github.com/michioxd/michioxd.github.io/tree/v2) <https://lv2.michioxd.ch>
 - [[**v3**]](https://github.com/michioxd/michioxd.github.io/tree/v3) <https://lv3.michioxd.ch>
 - [[**v4**]](https://github.com/michioxd/michioxd.github.io/tree/v4) <https://lv4.michioxd.ch>
-- [[**v5**]](https://github.com/michioxd/michioxd.github.io/tree/main) <https://michioxd.ch> **(current)**
+- [[**v5**]](https://github.com/michioxd/michioxd.github.io/tree/v5) <https://lv5.michioxd.ch>
+- [[**v6**]](https://github.com/michioxd/michioxd.github.io/tree/v6) <https://michioxd.ch> **(current)**
 
 ### Viewable oldest version
 

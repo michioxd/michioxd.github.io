@@ -1,0 +1,58 @@
+.folder-content {
+    --portfolio-ink: #291c26;
+    --portfolio-muted: #64505b;
+    --portfolio-line: #cbb2bf;
+    --portfolio-accent: #87234f;
+    --portfolio-soft-pink: #efb8cf;
+    --portfolio-night-line: #6d5263;
+    --portfolio-gutter: clamp(1rem, calc(var(--layout-width) * 0.05), 4.5rem);
+    --portfolio-display: clamp(2.5rem, calc(var(--layout-width) * 0.065), 6rem);
+}
+
+.portfolio-section {
+    margin-inline: auto;
+    min-block-size: auto;
+    color: var(--portfolio-ink);
+
+    & + & {
+        border-block-start: 0;
+    }
+
+    &__inner {
+        max-inline-size: 80rem;
+        margin-inline: auto;
+        padding: clamp(3.25rem, calc(var(--layout-width) * 0.072), 6.5rem) var(--portfolio-gutter);
+    }
+
+    &__title {
+        font-size: var(--portfolio-display);
+        font-weight: 700;
+        line-height: 0.97;
+        letter-spacing: -0.065em;
+        overflow-wrap: anywhere;
+    }
+}
+
+.portfolio-link {
+    color: var(--portfolio-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+        color: var(--portfolio-ink);
+    }
+}
+
+.portfolio-disclosure > summary {
+    cursor: pointer;
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.35;
+    padding-block: 0.75rem;
+    min-block-size: 2.75rem;
+}
+
+.folder-content :is(a, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}

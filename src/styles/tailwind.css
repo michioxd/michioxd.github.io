@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme inline {
+    --font-sans: var(--folder-font-body);
+    --font-display: var(--folder-font-display);
+}

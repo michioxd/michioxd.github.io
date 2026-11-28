@@ -1,0 +1,113 @@
+#contact {
+    background: var(--portfolio-night);
+    color: var(--portfolio-light);
+
+    .portfolio-section__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        min-block-size: max(0px, calc(100svh / var(--layout-scale) - var(--folder-header-height) - 8rem));
+        align-items: end;
+        gap: 2.75rem clamp(2rem, 7vw, 6rem);
+        padding-block-end: clamp(2.75rem, 7vw, 5rem);
+
+        @media (min-width: 850px) {
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        }
+    }
+}
+
+.contact-letter {
+    &__address {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+        max-inline-size: 100%;
+        margin-block-start: 1rem;
+        padding-block: 0.25em;
+        color: var(--portfolio-soft-pink);
+        font-family: var(--folder-font-display);
+        font-size: clamp(1.15rem, calc(var(--layout-width) * 0.035), 2.5rem);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+        overflow-wrap: anywhere;
+
+        svg {
+            flex: none;
+        }
+    }
+
+    p {
+        max-inline-size: 42ch;
+        margin-block-start: 0.75rem;
+        line-height: 1.6;
+    }
+
+    &__socials {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr));
+        gap: 0.25rem 0.75rem;
+        max-inline-size: 30rem;
+        margin-block-start: 1.25rem;
+
+        a {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            padding-block: 0.6rem;
+        }
+
+        svg {
+            flex: none;
+            align-self: center;
+            color: var(--portfolio-soft-pink);
+        }
+
+        small {
+            color: var(--portfolio-soft-pink);
+            white-space: nowrap;
+        }
+    }
+
+    a:hover {
+        color: #fff;
+    }
+}
+
+.contact-elsewhere {
+    h3 {
+        margin-block-end: 0.75rem;
+        font-size: 1.5rem;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+    }
+
+    li {
+        border-block-start: 1px solid var(--portfolio-night-line);
+    }
+
+    a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.1rem 1rem;
+        align-items: center;
+        padding-block: 0.75rem;
+
+        &:hover strong {
+            text-decoration: underline;
+        }
+
+        span {
+            grid-column: 1;
+            color: var(--portfolio-soft-pink);
+            font-size: 0.875rem;
+        }
+
+        svg {
+            grid-area: 1 / 2 / 3;
+        }
+    }
+}

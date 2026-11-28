@@ -1,0 +1,196 @@
+.folder-section.folder-section--hero {
+    --hero-height-per-width: calc(9 / 16);
+
+    min-block-size: min(
+        calc(100dvh / var(--layout-scale)),
+        calc((100dvw / var(--layout-scale) - 2 * var(--frame-thickness)) * var(--hero-height-per-width))
+    );
+    padding-inline: var(--frame-thickness);
+
+    @media (max-width: 639px) {
+        --hero-height-per-width: calc(5 / 4);
+    }
+}
+
+.hero-panel {
+    --hero-grid-step: 30px;
+    --hero-drift-ms: 2500;
+    --hero-surface: #ed99c4;
+    --hero-ink: #35102b;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    flex: 1;
+    min-block-size: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 55%);
+    grid-template-rows: minmax(min-content, 1fr);
+    gap: 1rem;
+    background: var(--hero-surface);
+
+    &__intro {
+        align-self: start;
+        container-type: inline-size;
+        margin-block-start: calc(
+            var(--folder-header-height) + clamp(1.75rem, min(12svh / var(--layout-scale), 10vw), 8rem)
+        );
+        margin-inline: clamp(1rem, calc(var(--layout-width) * 0.048), 4.5rem) 0;
+        color: var(--hero-ink);
+    }
+
+    &__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.65em;
+        font: 600 clamp(0.75rem, 3.2cqi, 0.875rem) / 1.4 var(--font-mono);
+        letter-spacing: 0.08em;
+
+        span {
+            letter-spacing: 0;
+        }
+    }
+
+    &__title {
+        margin-block-start: 0.65rem;
+        font-size: min(14cqi, 5.5rem);
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+
+        span {
+            color: #fff;
+        }
+    }
+
+    &__signature {
+        margin-block-start: 0.5rem;
+        font-size: clamp(0.75rem, 3.8cqi, 1.125rem);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    &__tagline {
+        max-inline-size: 30ch;
+        margin-block-start: clamp(0.65rem, 4cqi, 1.25rem);
+        font-size: clamp(0.875rem, 4cqi, 1.125rem);
+        font-weight: 500;
+        line-height: 1.5;
+        text-wrap: pretty;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid var(--hero-ink);
+        border-radius: 0.55rem;
+        font-size: 0.8125rem;
+        line-height: 1.25;
+        margin-block-start: clamp(1rem, 6cqi, 1.75rem);
+        min-block-size: 2.5rem;
+        background: var(--hero-ink);
+        color: #fff;
+        font-weight: 600;
+
+        &:hover {
+            background: #552143;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--hero-ink);
+            outline-offset: 3px;
+        }
+    }
+
+    &__artwork-slot {
+        position: relative;
+    }
+
+    &__artwork {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding-block-start: 4rem;
+        object-fit: contain;
+        object-position: right bottom;
+    }
+
+    @media (max-width: 639px) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(5.5rem, 1fr);
+
+        &__intro {
+            margin-block-start: calc(var(--folder-header-height) + 1.5rem);
+            margin-inline: 1.25rem;
+        }
+
+        &__artwork-slot {
+            justify-self: end;
+            inline-size: 75%;
+        }
+
+        &__artwork {
+            padding-block-start: 0;
+        }
+    }
+
+    &__backdrop {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    &__backdrop::before {
+        position: absolute;
+        z-index: 1;
+        inset: calc(-1 * var(--hero-grid-step));
+        content: "";
+        background: var(--hero-surface);
+        // Draw the gaps above the gradient so the grid can move as a separate layer.
+        mask:
+            linear-gradient(#000 0 0),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='29' height='29' rx='3'/%3E%3C/svg%3E")
+                center / var(--hero-grid-step) var(--hero-grid-step) repeat;
+        mask-composite: exclude;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: hero-grid-drift calc(var(--hero-drift-ms) * 1ms) linear infinite;
+        }
+    }
+
+    &__backdrop::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: url("./hero-grain.svg") 0 0 / 144px 144px repeat;
+        mix-blend-mode: soft-light;
+        opacity: 0.24;
+    }
+
+    &__field {
+        position: absolute;
+        // Cover both the incoming and outgoing gradients as they slide past the panel edges.
+        inset: calc(-1 * var(--hero-grid-step));
+        background: #e77bb3;
+    }
+
+    &__gradient {
+        position: absolute;
+        inset: 0;
+
+        &--next {
+            opacity: 0;
+        }
+    }
+}
+
+@keyframes hero-grid-drift {
+    to {
+        // Moving exactly one tile per cycle keeps the reset invisible.
+        translate: var(--hero-grid-step) var(--hero-grid-step);
+    }
+}

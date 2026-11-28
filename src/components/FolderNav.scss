@@ -1,0 +1,70 @@
+.folder-nav {
+    position: fixed;
+    inset-block-start: var(--frame-top-inset);
+    inset-inline-start: calc(var(--frame-thickness) + clamp(4px, 0vw, 16px));
+    inset-inline-end: calc(var(--frame-thickness) + var(--frame-radius) + var(--folder-tab-fillet));
+    z-index: 51;
+    display: flex;
+    gap: clamp(0px, 0.6vw, 8px);
+    height: var(--folder-tab-height);
+    pointer-events: auto;
+    color: #ccc;
+    font-family: var(--folder-font-display);
+    font-size: clamp(0.75rem, 2.5vw, 0.9375rem);
+    font-weight: 600;
+
+    &__brand {
+        align-self: center;
+        margin-inline-end: auto;
+        line-height: 1.1;
+        font-size: clamp(0.8rem, 2.5vw, 1rem);
+    }
+
+    &__icon {
+        flex: none;
+
+        @media (max-width: 639px) {
+            display: none;
+        }
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35em;
+        padding-inline: clamp(0.25rem, 1.25vw, 1.125rem);
+        white-space: nowrap;
+        -webkit-text-stroke: 2px #000;
+        paint-order: stroke fill;
+        @media (prefers-reduced-motion: no-preference) {
+            transition:
+                color 0.2s ease,
+                -webkit-text-stroke-color 0.2s ease;
+        }
+
+        &[aria-current="location"] {
+            color: var(--folder-tab-text, #000);
+            -webkit-text-stroke-color: var(--folder-tab-text-outline, #eed7e3);
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -4px;
+            border-radius: var(--folder-tab-fillet);
+        }
+    }
+}
+
+.folder-nav a[href="#about"][aria-current="location"] {
+    --folder-tab-text-outline: var(--portfolio-paper);
+}
+
+.folder-nav a[href="#projects"][aria-current="location"] {
+    --folder-tab-text-outline: var(--portfolio-archive);
+}
+
+.folder-nav a[href="#contact"][aria-current="location"] {
+    --folder-tab-text: var(--portfolio-light);
+    --folder-tab-text-outline: var(--portfolio-night);
+}
