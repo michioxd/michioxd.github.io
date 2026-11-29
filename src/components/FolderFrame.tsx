@@ -83,7 +83,7 @@ export default function FolderFrame({ tab }: { tab: FolderTab | null }) {
                 </mask>
             </defs>
             <rect className="folder-frame__tab-backing" width="100%" />
-            <rect width="100%" height="100%" fill="#161616" mask={`url(#${maskId})`} />
+            <rect className="folder-frame__rim" width="100%" height="100%" mask={`url(#${maskId})`} />
         </svg>
     );
 }

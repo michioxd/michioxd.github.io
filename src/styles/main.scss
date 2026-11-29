@@ -35,11 +35,22 @@ $design-width: 1440px;
 }
 
 body {
+    --folder-frame-surface: var(--portfolio-paper);
+    --folder-nav-ink: var(--portfolio-night);
+    --folder-nav-outline: var(--portfolio-paper);
+    --folder-palette-transition: 320ms ease-out;
+
     margin: 0;
     zoom: var(--layout-scale);
     background: #fff;
     color: #000;
     font-family: var(--folder-font-body);
+
+    &:has(.folder-nav a:is([href="#about"], [href="#projects"])[aria-current="location"]) {
+        --folder-frame-surface: var(--portfolio-night);
+        --folder-nav-ink: #ccc;
+        --folder-nav-outline: var(--folder-frame-surface);
+    }
 }
 
 h1,

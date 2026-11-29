@@ -6,6 +6,17 @@
     height: 100%;
     pointer-events: none;
 
+    &__rim {
+        fill: var(--folder-frame-surface);
+    }
+
+    &__rim,
+    &__tab-backing {
+        @media (prefers-reduced-motion: no-preference) {
+            transition: fill var(--folder-palette-transition);
+        }
+    }
+
     &__opening {
         x: var(--frame-thickness);
         y: var(--folder-header-height);
@@ -17,10 +28,6 @@
     &__tab-backing {
         height: var(--folder-header-height);
         fill: transparent;
-
-        @media (prefers-reduced-motion: no-preference) {
-            transition: fill 320ms ease-out;
-        }
 
         body:has(.folder-nav a[href="#contact"][aria-current="location"]) & {
             fill: var(--portfolio-night);
