@@ -101,7 +101,21 @@ export default function FolderNav({ items, onTabChange }: FolderNavProps) {
         <nav ref={navRef} className="folder-nav" aria-label="sections">
             <span className="folder-nav__brand">michio da neko</span>
             {items.map(({ id, label, icon: Icon }) => (
-                <a key={id} href={`#${id}`} aria-current={activeId === id ? "location" : undefined}>
+                <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={activeId === id ? "location" : undefined}
+                    onClick={(event) => {
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                            return;
+                        }
+
+                        event.preventDefault();
+                        const section = document.getElementById(id);
+                        section?.focus({ preventScroll: true });
+                        section?.scrollIntoView();
+                    }}
+                >
                     {Icon && <Icon className="folder-nav__icon" aria-hidden="true" />}
                     {label}
                 </a>
