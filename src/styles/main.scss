@@ -16,6 +16,14 @@ $design-width: 1440px;
     --portfolio-archive: #fff8fa;
     --portfolio-night: #291a27;
     --portfolio-light: #fff1f6;
+    --portfolio-accent: #87234f;
+    --portfolio-soft-pink: #efb8cf;
+
+    --folder-frame-surface: var(--portfolio-paper);
+    --folder-nav-ink: var(--portfolio-night);
+    --folder-nav-outline: var(--portfolio-paper);
+    --folder-palette-transition: 320ms ease-out;
+    --folder-scroll-thumb: var(--portfolio-accent);
 
     --folder-font-body: "Inter", system-ui, sans-serif;
     --folder-font-display: "Google Sans", var(--folder-font-body);
@@ -23,6 +31,18 @@ $design-width: 1440px;
     scroll-behavior: smooth;
     scroll-padding-block: calc(var(--folder-header-height) * var(--layout-scale))
         calc(var(--frame-thickness) * var(--layout-scale));
+    scrollbar-color: var(--folder-scroll-thumb) var(--folder-frame-surface);
+
+    &:has(.folder-nav a:is([href="#about"], [href="#projects"])[aria-current="location"]) {
+        --folder-frame-surface: var(--portfolio-night);
+        --folder-nav-ink: #ccc;
+        --folder-nav-outline: var(--folder-frame-surface);
+        --folder-scroll-thumb: var(--portfolio-soft-pink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: scrollbar-color var(--folder-palette-transition);
+    }
 }
 
 @supports (zoom: calc(100vw / 1400px)) {
@@ -35,22 +55,13 @@ $design-width: 1440px;
 }
 
 body {
-    --folder-frame-surface: var(--portfolio-paper);
-    --folder-nav-ink: var(--portfolio-night);
-    --folder-nav-outline: var(--portfolio-paper);
-    --folder-palette-transition: 320ms ease-out;
-
     margin: 0;
     zoom: var(--layout-scale);
     background: #fff;
     color: #000;
     font-family: var(--folder-font-body);
-
-    &:has(.folder-nav a:is([href="#about"], [href="#projects"])[aria-current="location"]) {
-        --folder-frame-surface: var(--portfolio-night);
-        --folder-nav-ink: #ccc;
-        --folder-nav-outline: var(--folder-frame-surface);
-    }
+    // The viewport uses the root colors; content need not inherit their transition.
+    scrollbar-color: auto;
 }
 
 h1,
