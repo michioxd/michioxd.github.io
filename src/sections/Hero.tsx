@@ -7,7 +7,6 @@ const pinks = ["#db539b", "#e56ba9", "#ee8ebe", "#f095c3"];
 
 function makeHeroGradient() {
     const spots = Array.from({ length: 15 }, (_, index) => {
-        // Scatter one spot per region for coverage, then add three unconstrained spots.
         const x = index < 12 ? ((index % 4) + Math.random()) * 25 : Math.random() * 100;
         const y = index < 12 ? (Math.floor(index / 4) + Math.random()) * (100 / 3) : Math.random() * 100;
         const width = 12 + Math.random() * 13;
@@ -41,7 +40,6 @@ export default function Hero({ id, label }: { id: string; label: string }) {
         const crossfade = () => {
             if (!next.style.background) next.style.background = makeHeroGradient();
             const timing = { duration, iterations: Infinity };
-            // Reset the lower layer only at the midpoint, when the upper layer covers it.
             drift = base.animate(
                 [
                     { translate: origin, offset: 0 },

@@ -27,7 +27,6 @@ export default function FolderNav({ items, onTabChange }: FolderNavProps) {
 
         const syncActive = () => {
             const headerBottom = nav.getBoundingClientRect().bottom;
-            // On mobile, the last section can reach the bottom before it reaches the header.
             const atEnd = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 1;
             const current = atEnd
                 ? sections.at(-1)
@@ -65,7 +64,6 @@ export default function FolderNav({ items, onTabChange }: FolderNavProps) {
         let previous: FolderTab | undefined;
         const measure = () => {
             const rect = active.getBoundingClientRect();
-            // DOMRects include the body zoom; the SVG path uses its unzoomed coordinate space.
             const scale = Number(getComputedStyle(document.body).getPropertyValue("zoom")) || 1;
             const tab = {
                 left: rect.left / scale,
@@ -89,7 +87,6 @@ export default function FolderNav({ items, onTabChange }: FolderNavProps) {
         };
 
         measure();
-        // A font swap can shift the active link without resizing it.
         const observer = new ResizeObserver(measure);
         observer.observe(nav);
         for (const link of nav.children) observer.observe(link);
