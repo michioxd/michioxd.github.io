@@ -10,6 +10,7 @@ export default defineConfig({
     },
     plugins: [react(), babel({ presets: [reactCompilerPreset()] }), tailwindcss()],
     build: {
+        ssrEmitAssets: true,
         minify: "terser",
         terserOptions: {
             parse: {

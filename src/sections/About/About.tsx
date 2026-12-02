@@ -1,8 +1,8 @@
 import { PiDownloadDuotone } from "react-icons/pi";
+import profileImage from "../../assets/images/profile.webp";
 import FadeContent from "../../components/FadeContent";
 import Section from "../Section";
 import { skills } from "./data";
-import "./About.scss";
 
 const fingerprint = "0AE35740A8756C89AF01BA543D6E98A548407572";
 const formattedFingerprint = fingerprint.match(/.{4}/g)?.join(" ");
@@ -10,8 +10,8 @@ const formattedFingerprint = fingerprint.match(/.{4}/g)?.join(" ");
 export default function About({ id }: { id: string }) {
     return (
         <Section id={id}>
-            <FadeContent className="about-profile" effect="mist" duration={1.2} stagger={0.1} initialOpacity={0.12}>
-                <div className="about-profile__story">
+            <div className="about-profile">
+                <FadeContent className="about-profile__story" effect="mist" duration={1.2} initialOpacity={0.12}>
                     <h2 id={`${id}-heading`} className="portfolio-section__title">
                         a little about me
                     </h2>
@@ -30,18 +30,25 @@ export default function About({ id }: { id: string }) {
                         i like making cool little things that might help someone. also trying to become a princess after
                         gta 6, heh...
                     </p>
-                </div>
-                <aside className="about-profile__margin" aria-label="profile notes">
+                </FadeContent>
+                <FadeContent
+                    as="aside"
+                    className="about-profile__margin"
+                    aria-label="profile notes"
+                    effect="mist"
+                    duration={1.2}
+                    initialOpacity={0.12}
+                >
                     <img
-                        src="https://www.gravatar.com/avatar/35421891b164c29bab7640be09832acd939a3ea15fccbfb68144befef58d6d82?s=512"
+                        src={profileImage}
                         alt=""
-                        width="512"
-                        height="512"
+                        width={384}
+                        height={384}
                         loading="lazy"
                         decoding="async"
                     />
-                </aside>
-            </FadeContent>
+                </FadeContent>
+            </div>
 
             <FadeContent className="about-workbench" duration={0.65} stagger={0.08}>
                 <header>

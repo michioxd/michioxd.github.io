@@ -1,6 +1,5 @@
-import { useLayoutEffect, useState } from "react";
 import { PiCodeDuotone, PiEnvelopeDuotone, PiInfoDuotone } from "react-icons/pi";
-import FolderFrame, { type FolderTab } from "./components/FolderFrame";
+import FolderFrame from "./components/FolderFrame";
 import FolderNav from "./components/FolderNav";
 import About from "./sections/About/About";
 import Contact from "./sections/Contact/Contact";
@@ -15,17 +14,10 @@ const contact = { id: "contact", label: "contact", icon: PiEnvelopeDuotone };
 const navItems = [hero, about, projects, contact];
 
 function App() {
-    const [tab, setTab] = useState<FolderTab | null>(null);
-
-    useLayoutEffect(() => {
-        const section = navItems.find(({ id }) => window.location.hash === `#${id}`);
-        if (section) document.getElementById(section.id)?.scrollIntoView({ behavior: "instant" });
-    }, []);
-
     return (
         <>
-            <FolderFrame tab={tab} />
-            <FolderNav items={navItems} onTabChange={setTab} />
+            <FolderFrame />
+            <FolderNav items={navItems} />
 
             <div className="folder-content">
                 <main>

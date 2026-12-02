@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "./Section.scss";
 
 export default function Section({ id, children }: { id: string; children: ReactNode }) {
     return (

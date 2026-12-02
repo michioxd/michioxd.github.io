@@ -2,7 +2,6 @@ import { PiArrowUpRightDuotone, PiDownloadDuotone, PiGithubLogoDuotone } from "r
 import FadeContent from "../../components/FadeContent";
 import Section from "../Section";
 import { projects } from "./data";
-import "./Projects.scss";
 
 function ProjectLinks({ name, links }: Pick<(typeof projects)[number], "name" | "links">) {
     return (
@@ -46,19 +45,18 @@ function ProjectDetails({ project }: { project: (typeof projects)[number] }) {
 export default function Projects({ id }: { id: string }) {
     return (
         <Section id={id}>
-            <FadeContent effect="mist" duration={1.2} initialOpacity={0.12}>
-                <header className="project-intro">
-                    <h2 id={`${id}-heading`} className="portfolio-section__title">
-                        my projects
-                    </h2>
-                    <p>{projects.length} projects, from music tools and game modes to browser extensions.</p>
-                </header>
+            <FadeContent as="header" className="project-intro" effect="mist" duration={1.2} initialOpacity={0.12}>
+                <h2 id={`${id}-heading`} className="portfolio-section__title">
+                    my projects
+                </h2>
+                <p>{projects.length} projects, from music tools and game modes to browser extensions.</p>
             </FadeContent>
 
             <ul className="project-gallery">
-                {projects.map((project) => (
-                    <li key={project.name} className="project-entry">
-                        <FadeContent duration={0.55} stagger={0.04} initialOpacity={0.12}>
+                {projects.map((project) => {
+                    const [small, large] = project.previews;
+                    return (
+                        <FadeContent as="li" key={project.name} className="project-entry" stagger={0.04} initialOpacity={0.12}>
                             <a
                                 className="project-preview"
                                 href={project.image}
@@ -66,7 +64,16 @@ export default function Projects({ id }: { id: string }) {
                                 rel="noreferrer"
                                 aria-label={`open screenshot of ${project.name}`}
                             >
-                                <img src={project.image} alt="" loading="lazy" decoding="async" />
+                                <img
+                                    src={small}
+                                    srcSet={`${small} 480w, ${large} 960w`}
+                                    sizes="(max-width: 639px) 86vw, 38vw"
+                                    width={480}
+                                    height={270}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </a>
                             <h3>{project.name}</h3>
                             <p className="project-entry__type">
@@ -75,8 +82,8 @@ export default function Projects({ id }: { id: string }) {
                             </p>
                             <ProjectDetails project={project} />
                         </FadeContent>
-                    </li>
-                ))}
+                    );
+                })}
             </ul>
         </Section>
     );

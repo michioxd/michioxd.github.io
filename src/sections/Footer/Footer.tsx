@@ -1,5 +1,4 @@
 import { PiArrowUpDuotone } from "react-icons/pi";
-import "./Footer.scss";
 import MainIcon from "../../components/MainIcon";
 
 const archived = [

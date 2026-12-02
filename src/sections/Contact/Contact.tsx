@@ -7,7 +7,6 @@ import {
     PiTwitterLogoDuotone,
 } from "react-icons/pi";
 import Section from "../Section";
-import "./Contact.scss";
 
 const contacts = [
     {

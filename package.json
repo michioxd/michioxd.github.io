@@ -5,7 +5,7 @@
     "type": "module",
     "scripts": {
         "dev": "bunx --bun vite",
-        "build": "bunx --bun tsc -b && bunx --bun vite build",
+        "build": "bunx --bun tsc -b && bunx --bun vite build && bunx --bun vite build --ssr src/prerender.tsx --outDir node_modules/.tmp/landing-ssr --emptyOutDir && bun node_modules/.tmp/landing-ssr/prerender.js",
         "lint": "bunx --bun oxlint",
         "preview": "bunx --bun vite preview",
         "format": "bunx --bun prettier --write .",

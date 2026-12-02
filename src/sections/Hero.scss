@@ -14,7 +14,7 @@
 
 .hero-panel {
     --hero-grid-step: 30px;
-    --hero-drift-ms: 2500;
+    --hero-drift: 2.5s;
     --hero-surface: #ed99c4;
     --hero-ink: #35102b;
 
@@ -149,31 +149,16 @@
         z-index: 1;
         inset: calc(-1 * var(--hero-grid-step));
         content: "";
-        background: var(--hero-surface);
-        // Draw the gaps above the gradient so the grid can move as a separate layer.
-        mask:
-            linear-gradient(#000 0 0),
-            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='29' height='29' rx='3'/%3E%3C/svg%3E")
-                center / var(--hero-grid-step) var(--hero-grid-step) repeat;
-        mask-composite: exclude;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%23ed99c4' fill-rule='evenodd' d='M0 0h30v30H0zM3 0h23q3 0 3 3v23q0 3-3 3H3q-3 0-3-3V3q0-3 3-3Z'/%3E%3C/svg%3E")
+            center / var(--hero-grid-step) var(--hero-grid-step) repeat;
 
         @media (prefers-reduced-motion: no-preference) {
-            animation: hero-grid-drift calc(var(--hero-drift-ms) * 1ms) linear infinite;
+            animation: hero-grid-drift var(--hero-drift) linear infinite;
         }
-    }
-
-    &__backdrop::after {
-        position: absolute;
-        inset: 0;
-        content: "";
-        background: url("./hero-grain.svg") 0 0 / 144px 144px repeat;
-        mix-blend-mode: soft-light;
-        opacity: 0.24;
     }
 
     &__field {
         position: absolute;
-        // Cover both the incoming and outgoing gradients as they slide past the panel edges.
         inset: calc(-1 * var(--hero-grid-step));
         background: #e77bb3;
     }
@@ -182,15 +167,20 @@
         position: absolute;
         inset: 0;
 
-        &--next {
-            opacity: 0;
+        background:
+            radial-gradient(ellipse at 18% 25%, #db539b, transparent 40%),
+            radial-gradient(ellipse at 65% 18%, #ee8ebe, transparent 38%),
+            radial-gradient(ellipse at 88% 76%, #db539b, transparent 40%),
+            radial-gradient(ellipse at 30% 87%, #f095c3, transparent 42%);
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: hero-grid-drift var(--hero-drift) ease-in-out infinite alternate;
         }
     }
 }
 
 @keyframes hero-grid-drift {
     to {
-        // Moving exactly one tile per cycle keeps the reset invisible.
         translate: var(--hero-grid-step) var(--hero-grid-step);
     }
 }
