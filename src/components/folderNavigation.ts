@@ -22,6 +22,9 @@ export function enableFolderNavigation() {
         link,
         section: document.getElementById(link.hash.slice(1))!,
     }));
+    const hero = tabs[0].section;
+    const heroIntro = hero.querySelector<HTMLElement>(".hero-panel__intro")!;
+    const scrollHint = hero.querySelector<HTMLElement>(".hero-panel__scroll-hint")!;
     let active = tabs[0];
     let painted: Tab | undefined;
     let target: Tab | undefined;
@@ -32,6 +35,16 @@ export function enableFolderNavigation() {
     function sync() {
         frame = 0;
         const headerBottom = nav.getBoundingClientRect().bottom;
+        const atTop = root.scrollTop <= 1;
+        const viewportHeight = root.clientHeight;
+        let showHint = false;
+        if (atTop) {
+            const heroBottom = hero.getBoundingClientRect().bottom;
+            showHint =
+                Math.abs(heroBottom - viewportHeight) <= 1 &&
+                heroIntro.getBoundingClientRect().bottom + 8 <= scrollHint.getBoundingClientRect().top;
+        }
+        if (scrollHint.hasAttribute("data-visible") !== showHint) scrollHint.toggleAttribute("data-visible", showHint);
         const atEnd = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 1;
         const current = atEnd
             ? tabs.at(-1)
@@ -98,15 +111,10 @@ export function enableFolderNavigation() {
     window.addEventListener("resize", schedule);
     const observer = new ResizeObserver(schedule);
     observer.observe(nav);
+    observer.observe(heroIntro);
     for (const { link, section } of tabs) {
         observer.observe(link);
         observer.observe(section);
-        link.addEventListener("click", (event) => {
-            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            section.focus({ preventScroll: true });
-            section.scrollIntoView();
-        });
     }
 
     // In Vite dev the fragment target is inserted after the document loads.

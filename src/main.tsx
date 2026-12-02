@@ -1,6 +1,7 @@
-import "@fontsource/google-sans/latin-700.css";
+import "@fontsource-variable/google-sans-flex/wght.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-700.css";
+import "@fontsource/pixelify-sans/latin-500.css";
 import "./styles/tailwind.css";
 import "./styles/main.scss";
 import "./components/FolderFrame.scss";
@@ -13,10 +14,12 @@ import "./sections/Contact/Contact.scss";
 import "./sections/Footer/Footer.scss";
 import { enableFadeContent } from "./components/fadeContentObserver";
 import { enableFolderNavigation } from "./components/folderNavigation";
+import { scrollWithoutHistory } from "./components/scrollWithoutHistory";
 
 function enableInteractions() {
     enableFolderNavigation();
     enableFadeContent();
+    document.addEventListener("click", scrollWithoutHistory);
 }
 
 if (import.meta.env.DEV) {

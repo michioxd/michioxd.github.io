@@ -25,7 +25,7 @@ export default function Footer() {
                             <a href="https://vite.dev/guide/#scaffolding-your-first-vite-project">react + vite</a>.
                         </p>
                     </div>
-                    <a className="landing-footer__top" href="#hello">
+                    <a className="landing-footer__top" href="#hello" data-scroll-without-history>
                         <PiArrowUpDuotone aria-hidden="true" /> back to top
                     </a>
                 </div>

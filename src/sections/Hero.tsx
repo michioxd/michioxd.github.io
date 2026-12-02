@@ -2,6 +2,8 @@ import { PiArrowDownRightDuotone } from "react-icons/pi";
 import heroMobile from "../assets/images/hero-320.avif?inline";
 import heroLarge from "../assets/images/hero-960.avif";
 
+const exploreLabel = "explore meeee";
+
 export default function Hero({ id, label }: { id: string; label: string }) {
     return (
         <section
@@ -19,7 +21,7 @@ export default function Hero({ id, label }: { id: string; label: string }) {
                 <div className="hero-panel__intro">
                     <p className="hero-panel__eyebrow">
                         <span aria-hidden="true">{">_<"}</span> {label}{" "}
-                        <span className="text-xs">
+                        <span>
                             &#xE05;^&#x3E;&#x2A4A;&#x3C;^&#xE05;
                             &#x2729;&#x208A;&#x2DA;.&#x22C6;&#x263E;&#x22C6;&#x207A;&#x208A;&#x2727;
                         </span>
@@ -33,8 +35,14 @@ export default function Hero({ id, label }: { id: string; label: string }) {
                     <p className="hero-panel__tagline">
                         i make little things that might make someone's day a little easier.
                     </p>
-                    <a className="hero-panel__link" href="#projects">
-                        explore meeee <PiArrowDownRightDuotone aria-hidden="true" />
+                    <a className="hero-panel__link" href="#projects" data-scroll-without-history>
+                        <span className="hero-panel__link-label">
+                            <span>{exploreLabel}</span>
+                            <span className="hero-panel__link-pixel" aria-hidden="true">
+                                {exploreLabel}
+                            </span>
+                        </span>
+                        <PiArrowDownRightDuotone aria-hidden="true" />
                     </a>
                 </div>
                 <div className="hero-panel__artwork-slot">
@@ -51,6 +59,12 @@ export default function Hero({ id, label }: { id: string; label: string }) {
                         />
                     </picture>
                 </div>
+                <p className="hero-panel__scroll-hint">
+                    <span className="hero-panel__scroll-hint-content">
+                        <span className="hero-panel__scroll-mouse" aria-hidden="true" />
+                        scroll down to explore
+                    </span>
+                </p>
             </div>
         </section>
     );

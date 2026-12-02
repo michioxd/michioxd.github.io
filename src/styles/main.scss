@@ -26,7 +26,7 @@ $design-width: 1440px;
     --folder-scroll-thumb: var(--portfolio-accent);
 
     --folder-font-body: "Inter", system-ui, sans-serif;
-    --folder-font-display: "Google Sans", var(--folder-font-body);
+    --folder-font-display: "Google Sans Flex Variable", var(--folder-font-body);
 
     scroll-behavior: smooth;
     scroll-padding-block: calc(var(--folder-header-height) * var(--layout-scale))

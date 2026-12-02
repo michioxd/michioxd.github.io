@@ -17,13 +17,14 @@
     --hero-drift: 2.5s;
     --hero-surface: #ed99c4;
     --hero-ink: #35102b;
+    --hero-intro-inset: clamp(1rem, calc(var(--layout-width) * 0.048), 4.5rem);
 
     position: relative;
     isolation: isolate;
     display: grid;
     flex: 1;
     min-block-size: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 55%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
     grid-template-rows: minmax(min-content, 1fr);
     gap: 1rem;
     background: var(--hero-surface);
@@ -34,18 +35,27 @@
         margin-block-start: calc(
             var(--folder-header-height) + clamp(1.75rem, min(12svh / var(--layout-scale), 10vw), 8rem)
         );
-        margin-inline: clamp(1rem, calc(var(--layout-width) * 0.048), 4.5rem) 0;
+        margin-inline: var(--hero-intro-inset) 0;
         color: var(--hero-ink);
+        --hero-detail-scale: 1;
+
+        @media (min-width: 640px) {
+            // Let the intro extend into the grid without resizing the artwork track.
+            inline-size: calc((100% - var(--hero-intro-inset)) * 1.25);
+            --hero-detail-scale: 1.25;
+            z-index: 1;
+        }
     }
 
     &__eyebrow {
         display: flex;
         align-items: center;
         gap: 0.65em;
-        font: 600 clamp(0.75rem, 3.2cqi, 0.875rem) / 1.4 var(--font-mono);
+        font: 600 calc(clamp(0.75rem, 3.2cqi, 0.875rem) * var(--hero-detail-scale)) / 1.4 var(--font-mono);
         letter-spacing: 0.08em;
 
         span {
+            font-size: calc(0.75rem * var(--hero-detail-scale));
             letter-spacing: 0;
         }
     }
@@ -56,6 +66,10 @@
         font-weight: 700;
         line-height: 0.98;
         letter-spacing: -0.075em;
+
+        @media (min-width: 640px) {
+            font-size: min(14cqi, 6.875rem);
+        }
 
         span {
             color: #fff;
@@ -70,31 +84,127 @@
     }
 
     &__tagline {
-        max-inline-size: 30ch;
-        margin-block-start: clamp(0.65rem, 4cqi, 1.25rem);
-        font-size: clamp(0.875rem, 4cqi, 1.125rem);
+        max-inline-size: min(30ch, calc(100% / var(--hero-detail-scale)));
+        margin-block-start: calc(clamp(0.65rem, 4cqi, 1.25rem) * var(--hero-detail-scale));
+        font-size: calc(clamp(0.875rem, 4cqi, 1.125rem) * var(--hero-detail-scale));
         font-weight: 500;
         line-height: 1.5;
         text-wrap: pretty;
     }
 
     &__link {
+        --hero-link-rim: #8b315b;
+        --hero-link-depth: #a1446a;
+        --hero-link-lift: 4px;
+
+        position: relative;
+        isolation: isolate;
         display: inline-flex;
         align-items: center;
         gap: 0.5em;
-        padding: 0.55rem 0.8rem;
-        border: 1px solid var(--hero-ink);
-        border-radius: 0.55rem;
-        font-size: 0.8125rem;
+        padding: calc(0.55rem * var(--hero-detail-scale)) calc(0.8rem * var(--hero-detail-scale));
+        border: 1px solid transparent;
+        border-radius: calc(0.5rem * var(--hero-detail-scale));
+        font-size: calc(0.8125rem * var(--hero-detail-scale));
         line-height: 1.25;
-        margin-block-start: clamp(1rem, 6cqi, 1.75rem);
-        min-block-size: 2.5rem;
-        background: var(--hero-ink);
-        color: #fff;
+        margin-block-start: calc(clamp(1rem, 6cqi, 1.75rem) * var(--hero-detail-scale));
+        min-block-size: calc(2.5rem * var(--hero-detail-scale));
+        filter: drop-shadow(0 var(--hero-link-lift) 0 var(--hero-link-depth));
+        color: var(--hero-ink);
         font-weight: 600;
 
-        &:hover {
-            background: #552143;
+        &::before,
+        &::after {
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            content: "";
+            pointer-events: none;
+        }
+
+        &::after {
+            border: 1px solid var(--hero-link-rim);
+            border-radius: inherit;
+            background: linear-gradient(180deg, #fff0f8 0%, #ffcce5 36%, #f392bd 100%);
+            box-shadow: inset 0 2px 0 #fff9;
+        }
+
+        &-label {
+            position: relative;
+            white-space: nowrap;
+        }
+
+        &-pixel {
+            display: none;
+            position: absolute;
+            inset: 0;
+            place-items: center;
+            font-family: "Pixelify Sans", var(--font-mono);
+            font-size: 1em;
+            font-weight: 500;
+            line-height: 1;
+            opacity: 0;
+        }
+
+        &:active {
+            --hero-link-lift: 1px;
+
+            @media (prefers-reduced-motion: no-preference) {
+                translate: 0 3px;
+            }
+        }
+
+        @media (hover: hover) {
+            &-pixel {
+                display: grid;
+            }
+
+            &::before {
+                opacity: 0;
+                background: linear-gradient(#fff7fc 0 16%, #ffdaed 16% 48%, #ffc0df 48% 80%, #f7a6cd 80% 100%);
+                clip-path: polygon(
+                    0 6px,
+                    3px 6px,
+                    3px 3px,
+                    6px 3px,
+                    6px 0,
+                    calc(100% - 6px) 0,
+                    calc(100% - 6px) 3px,
+                    calc(100% - 3px) 3px,
+                    calc(100% - 3px) 6px,
+                    100% 6px,
+                    100% calc(100% - 6px),
+                    calc(100% - 3px) calc(100% - 6px),
+                    calc(100% - 3px) calc(100% - 3px),
+                    calc(100% - 6px) calc(100% - 3px),
+                    calc(100% - 6px) 100%,
+                    6px 100%,
+                    6px calc(100% - 3px),
+                    3px calc(100% - 3px),
+                    3px calc(100% - 6px),
+                    0 calc(100% - 6px)
+                );
+            }
+
+            &:hover {
+                &::before,
+                .hero-panel__link-pixel {
+                    opacity: 1;
+                }
+
+                &::after,
+                .hero-panel__link-label > :first-child {
+                    opacity: 0;
+                }
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                &::before,
+                &::after,
+                .hero-panel__link-label > span {
+                    transition: opacity 180ms ease-in-out;
+                }
+            }
         }
 
         &:focus-visible {
@@ -117,13 +227,81 @@
         object-position: right bottom;
     }
 
+    &__scroll-hint {
+        --hero-scroll-inset: 1rem;
+
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: calc(var(--hero-scroll-inset) + 0.25rem);
+        // The panel already starts at the mask's left edge, but extends below its bottom edge.
+        inset-block-end: calc(var(--frame-thickness) + var(--hero-scroll-inset));
+        visibility: hidden;
+        opacity: 0;
+        color: #fff;
+        font: 300 0.75rem / 1.3 var(--folder-font-display);
+        pointer-events: none;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition:
+                opacity 180ms ease,
+                visibility 180ms;
+        }
+
+        &[data-visible] {
+            visibility: visible;
+            opacity: 0.7;
+        }
+    }
+
+    &__scroll-hint-content {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: hero-scroll-hint-fade 12s ease-in-out infinite paused;
+
+            .hero-panel__scroll-hint[data-visible] & {
+                animation-play-state: running;
+            }
+        }
+    }
+
+    &__scroll-mouse {
+        display: grid;
+        justify-items: center;
+        inline-size: 0.9rem;
+        block-size: 1.35rem;
+        border: 1px solid currentColor;
+        border-radius: 0.4rem;
+
+        &::before {
+            content: "";
+            margin-block-start: 0.25rem;
+            inline-size: 2px;
+            block-size: 4px;
+            border-radius: 1px;
+            background: currentColor;
+
+            @media (prefers-reduced-motion: no-preference) {
+                animation: hero-mouse-scroll 1.6s cubic-bezier(0.35, 0, 0.3, 1) infinite paused;
+
+                .hero-panel__scroll-hint[data-visible] & {
+                    animation-play-state: running;
+                }
+            }
+        }
+    }
+
     @media (max-width: 639px) {
+        --hero-intro-inset: 1.25rem;
+
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto minmax(5.5rem, 1fr);
 
         &__intro {
             margin-block-start: calc(var(--folder-header-height) + 1.5rem);
-            margin-inline: 1.25rem;
+            margin-inline: var(--hero-intro-inset);
         }
 
         &__artwork-slot {
@@ -182,5 +360,35 @@
 @keyframes hero-grid-drift {
     to {
         translate: var(--hero-grid-step) var(--hero-grid-step);
+    }
+}
+
+@keyframes hero-scroll-hint-fade {
+    0%,
+    60%,
+    100% {
+        opacity: 0;
+    }
+
+    6%,
+    54% {
+        opacity: 1;
+    }
+}
+
+@keyframes hero-mouse-scroll {
+    0%,
+    100% {
+        translate: 0 0;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        translate: 0 0.35rem;
+        opacity: 0;
     }
 }
