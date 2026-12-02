@@ -9,11 +9,7 @@ export default function FolderNav({ items }: FolderNavProps) {
         <nav className="folder-nav" aria-label="sections">
             <span className="folder-nav__brand">michio da neko</span>
             {items.map(({ id, label, icon: Icon }, index) => (
-                <a
-                    key={id}
-                    href={`#${id}`}
-                    aria-current={index === 0 ? "location" : undefined}
-                >
+                <a key={id} href={`#${id}`} aria-current={index === 0 ? "location" : undefined}>
                     {Icon && <Icon className="folder-nav__icon" aria-hidden="true" />}
                     {label}
                 </a>

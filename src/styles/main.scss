@@ -93,6 +93,12 @@ h6 {
     width: calc(100dvw / var(--layout-scale));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    [data-fade-pending]:not(:focus-within) {
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     :root {
         scroll-behavior: auto;

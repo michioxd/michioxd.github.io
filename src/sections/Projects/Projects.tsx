@@ -56,7 +56,13 @@ export default function Projects({ id }: { id: string }) {
                 {projects.map((project) => {
                     const [small, large] = project.previews;
                     return (
-                        <FadeContent as="li" key={project.name} className="project-entry" stagger={0.04} initialOpacity={0.12}>
+                        <FadeContent
+                            as="li"
+                            key={project.name}
+                            className="project-entry"
+                            stagger={0.04}
+                            initialOpacity={0.12}
+                        >
                             <a
                                 className="project-preview"
                                 href={project.image}

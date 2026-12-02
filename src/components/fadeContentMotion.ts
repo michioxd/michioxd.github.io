@@ -10,7 +10,6 @@ interface Mist {
     remove: () => void;
 }
 
-// Mist mask adapted from the original React Bits FadeContent used by this page.
 function createMist(target: HTMLElement, initialOpacity: number) {
     const { width, height } = target.getBoundingClientRect();
     const frequency = gsap.utils.clamp(0.004, 0.02, 4 / Math.sqrt(Math.max(width * height, 1)));
@@ -32,10 +31,12 @@ function createMist(target: HTMLElement, initialOpacity: number) {
         const front = state.progress * 1.7 - 0.35;
         curve.setAttribute(
             "tableValues",
-            levels.map((level) => {
-                const t = gsap.utils.clamp(0, 1, (level - front + 0.35) / 0.7);
-                return (initialOpacity + (1 - initialOpacity) * (1 - t * t * (3 - 2 * t))).toFixed(3);
-            }).join(" "),
+            levels
+                .map((level) => {
+                    const t = gsap.utils.clamp(0, 1, (level - front + 0.35) / 0.7);
+                    return (initialOpacity + (1 - initialOpacity) * (1 - t * t * (3 - 2 * t))).toFixed(3);
+                })
+                .join(" "),
         );
         target.style.filter = `url(#${id}) blur(${10 * (1 - state.progress)}px)`;
     };
@@ -76,7 +77,8 @@ export function playFadeContent(element: HTMLElement, motion: MediaQueryList) {
             masks.push(mist);
             timeline.to(mist.state, { progress: 1, onUpdate: mist.draw }, position);
         } else {
-            timeline.fromTo(part, { opacity: initialOpacity }, { opacity: 1, clearProps: "opacity" }, position);
+            part.style.opacity = String(initialOpacity);
+            timeline.to(part, { opacity: 1, clearProps: "opacity" }, position);
         }
     });
 

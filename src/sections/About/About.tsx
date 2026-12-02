@@ -39,14 +39,7 @@ export default function About({ id }: { id: string }) {
                     duration={1.2}
                     initialOpacity={0.12}
                 >
-                    <img
-                        src={profileImage}
-                        alt=""
-                        width={384}
-                        height={384}
-                        loading="lazy"
-                        decoding="async"
-                    />
+                    <img src={profileImage} alt="" width={384} height={384} loading="lazy" decoding="async" />
                 </FadeContent>
             </div>
 
